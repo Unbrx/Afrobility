@@ -8,3 +8,5 @@ Static GitHub Pages website for Afrobility: Africa Tech and Business.
 - Canonical URLs and sitemap point to afrobility.com. Audio hosting remains independent of the former web host.
 
 Original font copyright and SIL Open Font License are included in assets. The show content and artwork remain the property of their respective owners.
+
+SEO: canonical 82-URL sitemap, original Facebook domain-verification metadata, dedicated social previews and responsive image assets, PodcastSeries/PodcastEpisode/AudioObject structured data, exact published dates and durations, and self-hosted social player embeds. Original thin sample/empty blog URLs remain available but noindex.
