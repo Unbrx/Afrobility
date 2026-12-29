@@ -14,6 +14,8 @@ const normalize=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u030
 const compact=s=>normalize(s).replace(/ /g,'');
 const rank=(data,term)=>{const norm=normalize(term),key=compact(term),words=norm.split(' ').filter(Boolean);
 if(!words.length)return data.map(d=>({...d,score:0}));
+const numberMatch=String(term).trim().match(/^(?:episode\s*#?\s*|#\s*)?(\d{1,2})$/i);
+if(numberMatch&&Number(numberMatch[1])<=80)return data.filter(d=>d.number===Number(numberMatch[1])).map(d=>({...d,score:120}));
 return data.map(d=>{const title=normalize(d.title),primary=normalize(d.title.split(' - ')[0]),aliases=d.aliases||[],body=String(d.search||'').toLowerCase();let score=0;
 if(aliases.some(a=>compact(a)===key))score=110;
 else if(primary===norm||primary.replace(/^\d+ /,'')===norm)score=105;
