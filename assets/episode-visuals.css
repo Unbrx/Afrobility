@@ -1,0 +1,35 @@
+/* Episode-only company and subject artwork. The podcast cover remains unchanged. */
+.episode-heading .meta{margin-bottom:14px}
+.episode-visuals{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;max-width:100%}
+.episode-visual{display:inline-flex;align-items:center;gap:9px;height:44px;min-width:44px;padding:6px 9px;border-radius:7px;border:1px solid #29262d;background:#151218}
+.episode-visual img{display:block;width:auto;height:auto;max-width:150px;max-height:32px;object-fit:contain}
+.episode-visual--light{background:#f3f1f4;border-color:#f3f1f4}
+.episode-visual--dark{background:#16141b;border-color:#332a3b}
+.episode-visual--brand{background:#f3f1f4;border-color:#f3f1f4}
+.episode-visual--sector{background:transparent;border-color:#39284d;color:#d4b5f3;font-size:14px;font-weight:700}
+.episode-visual--sector img{width:28px;height:28px}
+/* Clear, keyboard-accessible chapter index and recommendations; no external scripts. */
+.episode-chapters{margin:0 0 32px;border:1px solid #392d48;border-radius:11px;background:#100d14;overflow:hidden}
+.episode-chapters summary{cursor:pointer;padding:16px 20px;color:#f6f1fc;font-size:17px;font-weight:700;line-height:1.4}
+.episode-chapters summary::marker{color:#bd8af2}
+.chapter-heading{margin-left:5px}
+.chapter-count{float:right;color:#bca7ce;font-size:13px;font-weight:400;padding:2px 0 0 10px}
+.episode-chapters summary:hover{background:#18121f;color:#d3b5f5}
+.episode-chapters summary:focus-visible{outline:2px solid #b87df4;outline-offset:-4px}
+.chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;list-style:none;margin:0;padding:0 20px 12px}
+.chapter-list li{min-width:0;border-top:1px solid #2b2234}
+.chapter-link{display:flex;align-items:baseline;gap:12px;padding:10px 0;font-size:14px;line-height:1.5;color:#ece6f3}
+.chapter-link:hover{color:#d5a9ff}.chapter-link:hover .chapter-label{text-decoration:underline;text-underline-offset:3px}
+.chapter-time{flex:none;min-width:55px;font-variant-numeric:tabular-nums;color:#c69cf3;font-weight:700}
+.chapter-label{min-width:0;overflow-wrap:anywhere}
+.episode-related{margin-top:42px;padding-top:26px;border-top:1px solid #302539}
+.episode-related h2{font-size:26px;margin:0 0 18px}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.related-grid li{min-width:0;display:flex}
+.related-link{display:flex;flex-direction:column;gap:7px;padding:17px 18px;border:1px solid #382d45;border-radius:10px;background:#100d14;width:100%;line-height:1.45}
+.related-link:hover{border-color:#a16ee3;background:#17111e}.related-link:hover .related-title{color:#d4acfb}
+.related-number{font-size:12px;color:#bd94ed;font-weight:700;letter-spacing:.04em}
+.related-title{font-size:17px;font-weight:700;color:#fff;overflow-wrap:anywhere}
+.related-desc{font-size:14px;font-weight:300;color:#d2c7dd;overflow-wrap:anywhere}
+@media(max-width:770px){.chapter-list{grid-template-columns:1fr;padding:0 14px 8px}.episode-chapters summary{padding:14px}.chapter-count{font-size:12px}.chapter-link{gap:9px}.related-grid{grid-template-columns:1fr;gap:9px}.related-link{padding:14px 16px}.episode-related h2{font-size:23px}}
+@media(max-width:770px){.episode-heading .meta{margin-bottom:12px}.episode-visuals{margin-bottom:14px;gap:6px}.episode-visual{height:40px;padding:5px 8px;gap:7px}.episode-visual img{max-width:125px;max-height:28px}.episode-visual--sector img{width:25px;height:25px}.episode-visual--sector{font-size:13px}}
