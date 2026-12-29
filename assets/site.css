@@ -96,3 +96,7 @@
 @media(min-width:761px){.episode-top{grid-template-columns:minmax(252px,29%) minmax(0,1fr)}}
 @media(min-width:571px) and (max-width:760px){.episode-top{display:flex;flex-direction:column;gap:24px;padding:10px 0 30px}.episode-left{display:flex;flex-direction:column;align-items:center;width:100%;gap:12px}.episode-top .cover{width:min(205px,55%);margin:0 auto}.episode-heading{width:100%}}
 @media(max-width:350px){.subscribe-pair .subscribe-action{font-size:12px;gap:5px;padding:9px 7px}.subscribe-pair .subscribe-action::before{width:14px;height:14px}}
+
+/* Align subscription controls and contact/social links on a single desktop row. */
+.hero-actions{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;width:100%}.hero-actions .subscribe-pair{flex:0 0 auto;margin:0}.hero-actions .social-row{margin:0;flex:0 0 auto;justify-content:flex-end}.hero-actions .social-icons{gap:8px;flex-wrap:nowrap}.hero-actions .social-icons a{display:grid;place-items:center;width:36px;height:44px}.hero-actions .social-icons svg{width:24px;height:24px}
+@media(max-width:570px){.hero-actions{justify-content:center;gap:10px}.hero-actions .social-row{justify-content:center}.hero-actions .social-icons{gap:3px}.hero-actions .social-icons a{width:44px;height:44px}}
