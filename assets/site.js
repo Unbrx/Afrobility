@@ -3,13 +3,13 @@
 const $=(el,s)=>el.querySelector(s), $$=(el,s)=>Array.from(el.querySelectorAll(s));
 const fmt=t=>{if(!Number.isFinite(t))t=0;t=Math.max(0,Math.floor(t));let h=Math.floor(t/3600), m=Math.floor(t%3600/60),s=t%60;return h?String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'):String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
 const modal=document.querySelector('#subscribe-modal');
-$$ (document,'[data-subscribe]').forEach(b=>b.addEventListener('click',()=>{if(modal&&!modal.open){modal.showModal();let f=modal.querySelector('iframe[data-src]');if(f&&!f.src)f.src=f.dataset.src;}}));
+$$ (document,'[data-subscribe]').forEach(b=>b.addEventListener('click',()=>{if(modal&&!modal.open){const heading=modal.querySelector('h3');if(heading)heading.textContent='Listen in your podcast app';const f=modal.querySelector('iframe[data-src]');if(f)f.hidden=true;modal.showModal();}}));
 if(modal){modal.querySelector('.close-modal').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});}
 const nav=document.querySelector('.nav-items'), mob=document.querySelector('.mobile-toggle');
 if(mob)mob.addEventListener('click',()=>{let open=nav.classList.toggle('open');mob.setAttribute('aria-expanded',String(open));});
 const search=document.querySelector('.search-wrap'),toggle=document.querySelector('.search-toggle'),query=document.querySelector('.search-input'),list=document.querySelector('.search-results'),info=document.querySelector('.search-info');
 const base=new URL(document.body.dataset.root||'./',location.href);let indexPromise=null;
-const getIndex=()=>indexPromise||(indexPromise=fetch(new URL('search-index.json',base)).then(r=>{if(!r.ok)throw Error('Search index unavailable');return r.json()}).catch(e=>{indexPromise=null;throw e}));
+const getIndex=()=>indexPromise||(indexPromise=fetch(new URL('search-index.json?v=archive-20261229e',base)).then(r=>{if(!r.ok)throw Error('Search index unavailable');return r.json()}).catch(e=>{indexPromise=null;throw e}));
 const normalize=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const compact=s=>normalize(s).replace(/ /g,'');
 const synonyms=[
@@ -72,7 +72,7 @@ else if(expansions.every(group=>group.some(w=>exactPhrase(x.body,w)||exactPhrase
 else if(words.every(w=>x.body.includes(w)||x.title.includes(w)))score=30;
 return {...d,score}}).filter(d=>d.score>0).sort((a,b)=>b.score-a.score||b.number-a.number);const strong=results.some(d=>d.score>=70);return strong?results.filter(d=>d.score>=53):results};
 const archive=document.querySelector('.archive-tools'), cards=$$(document,'.episode[data-number]');
-const archiveInput=document.querySelector('#archive-search'),sector=document.querySelector('#archive-sector'),year=document.querySelector('#archive-year'),count=document.querySelector('.archive-count'),reset=document.querySelector('.archive-reset'),status=document.querySelector('.archive-status'),empty=document.querySelector('.no-results');
+const archiveInput=document.querySelector('#archive-search'),sector=document.querySelector('#archive-sector'),year=document.querySelector('#archive-year'),count=document.querySelector('.archive-count'),reset=document.querySelector('.archive-reset'),archiveCopy=document.querySelector('.archive-copy'),status=document.querySelector('.archive-status'),empty=document.querySelector('.no-results');
 const cardById=new Map(cards.map(c=>[Number(c.dataset.number),c])), localData=cards.map(c=>({number:Number(c.dataset.number),title:$(c,'h3').textContent,search:$(c,'.excerpt').textContent.toLowerCase()}));
 let filterVersion=0, debounce=0, fullIndex=null,lastOrder=cards.map(c=>Number(c.dataset.number)).join();
 function setArchiveStatus(message){if(status){status.textContent=message;status.hidden=!message;}}
@@ -81,10 +81,11 @@ const ids=new Set(found.map(d=>d.number));for(const c of cards)c.classList.toggl
 const order=[...found.map(d=>d.number),...cards.map(c=>Number(c.dataset.number)).filter(n=>!ids.has(n))],orderKey=order.join();
 if(orderKey!==lastOrder){order.forEach((id,i)=>cardById.get(id).style.order=String(i));lastOrder=orderKey;}
 count.textContent=found.length+(found.length===1?' episode':' episodes');if(empty)empty.style.display=found.length||(!hasFull&&term)?'none':'block';reset.hidden=!(term||sector.value||year.value);}
-function archiveFilter(){const version=++filterVersion;clearTimeout(debounce);const term=archiveInput.value.trim();
+function searchURL(canonical=false){const url=new URL(canonical?base.href:location.href);for(const [key,value] of [['q',archiveInput.value.trim()],['sector',sector.value],['year',year.value]]){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);}if(canonical)url.hash='';return url;}
+function archiveFilter(){const version=++filterVersion;clearTimeout(debounce);const term=archiveInput.value.trim();const next=searchURL();if(next.href!==location.href)history.replaceState(null,'',next.href);if(archiveCopy){archiveCopy.hidden=!(term||sector.value||year.value);archiveCopy.textContent='Copy search link';}
 renderArchive(fullIndex||localData,term,!!fullIndex||!term);setArchiveStatus(term&&!fullIndex?'Searching full episode notes…':'');
 if(term&&!fullIndex){debounce=setTimeout(async()=>{try{fullIndex=await getIndex();if(version===filterVersion){renderArchive(fullIndex,archiveInput.value.trim(),true);setArchiveStatus('')}}catch{if(version===filterVersion){renderArchive(localData,archiveInput.value.trim(),true);setArchiveStatus('Full notes unavailable; showing title and summary matches.')}}},100);}}
-if(archive){archive.hidden=false;archiveInput.addEventListener('input',archiveFilter);sector.addEventListener('change',archiveFilter);year.addEventListener('change',archiveFilter);reset.addEventListener('click',()=>{archiveInput.value='';sector.value='';year.value='';archiveFilter();archiveInput.focus()});archiveInput.addEventListener('focus',()=>getIndex().catch(()=>{}),{once:true});
+if(archive){archive.hidden=false;archiveInput.addEventListener('input',archiveFilter);sector.addEventListener('change',archiveFilter);year.addEventListener('change',archiveFilter);reset.addEventListener('click',()=>{archiveInput.value='';sector.value='';year.value='';archiveFilter();archiveInput.focus()});archiveInput.addEventListener('focus',()=>getIndex().catch(()=>{}),{once:true});if(archiveCopy)archiveCopy.addEventListener('click',async()=>{const url=searchURL(true).href;try{await navigator.clipboard.writeText(url);archiveCopy.textContent='Copied!';}catch{window.prompt('Copy this archive search:',url)}});
 const params=new URLSearchParams(location.search);if(params.has('q'))archiveInput.value=params.get('q');if(params.has('sector'))sector.value=params.get('sector');if(params.has('year'))year.value=params.get('year');archiveFilter();}
 function searchToggle(force){if(archive){if(force===false)return;if(mob){nav.classList.remove('open');mob.setAttribute('aria-expanded','false')}archiveInput.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});archiveInput.focus({preventScroll:true});return;}
 const on=force??!search.classList.contains('open');search.classList.toggle('open',on);toggle.setAttribute('aria-expanded',String(on));if(on){query.focus();getIndex().catch(()=>{});}else{query.value='';list.replaceChildren();info.textContent='';}}
@@ -100,13 +101,17 @@ const shareURL=new URL('episode/'+el.dataset.slug+'/',base).href, title=el.datas
 $$ (panel,'a').forEach(a=>{const p=a.dataset.platform;if(p==='x')a.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(title+' — '+shareURL);if(p==='facebook')a.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(shareURL);if(p==='linkedin')a.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(shareURL);});
 $(panel,'.copy-link').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(shareURL);e.target.textContent='Copied!';}catch{window.prompt('Copy this episode link:',shareURL)}});
 $(panel,'.copy-time').addEventListener('click',async e=>{let u=new URL(shareURL);u.searchParams.set('t',Math.floor(audio.currentTime||0));try{await navigator.clipboard.writeText(u.href);e.target.textContent='Copied!'}catch{window.prompt('Copy episode at this time:',u.href)}});
+const cite=$(panel,'.copy-citation');if(cite)cite.addEventListener('click',async e=>{const t=Math.floor(audio.currentTime||0);await copyCitation(t,el,e.currentTarget);});
+
 const player={audio,start,el,setTime};players.set(el,player);return player;
 }
+function citationText(t,el,chapter=''){const url=new URL('episode/'+el.dataset.slug+'/',base);if(t>0)url.searchParams.set('t',String(t));const date=document.querySelector('.episode-heading .meta time')?.getAttribute('datetime')||el.dataset.published||'';const published=date?' ('+date+')':'';const where=t>0?' ['+fmt(t)+(chapter?' — '+chapter:'')+']':'';return 'Ogunsanwo, O., & Makanju, B.'+published+'. '+el.dataset.title+'. Afrobility: Africa Tech and Business.'+where+' '+url.href;}
+async function copyCitation(t,el,button,chapter=''){const value=citationText(t,el,chapter);try{await navigator.clipboard.writeText(value);const old=button.textContent;button.textContent='Copied!';setTimeout(()=>{button.textContent=old},1800)}catch{window.prompt('Copy this citation:',value);}}
 const playerElements=$$(document,'.player');let primary=null;
 if(!archive&&playerElements.length)primary=initPlayer(playerElements[0]);
 /* Lazy hydrate only the player the listener interacts with, before the event reaches its control. */
 for(const event of ['pointerdown','focusin','click','input','keydown'])document.addEventListener(event,e=>{const p=e.target.closest?.('.player');if(p)initPlayer(p);},true);
-document.addEventListener('click',e=>{if(openShare&&!openShare.el.contains(e.target))openShare.close();const a=e.target.closest?.('.timecode');if(a&&primary){e.preventDefault();let t=Number(a.dataset.seconds);if(Number.isFinite(t)){primary.el.scrollIntoView({block:'center',behavior:'smooth'});primary.start(t);}}});
+document.addEventListener('click',e=>{if(openShare&&!openShare.el.contains(e.target))openShare.close();const cite=e.target.closest?.('[data-cite-seconds]');if(cite&&primary){e.preventDefault();const t=Number(cite.dataset.citeSeconds);if(Number.isFinite(t))copyCitation(t,primary.el,cite,cite.dataset.citeChapter||'');return;}const a=e.target.closest?.('.timecode');if(a&&primary){e.preventDefault();let t=Number(a.dataset.seconds);if(Number.isFinite(t)){primary.el.scrollIntoView({block:'center',behavior:'smooth'});primary.start(t);}}});
 const requestedTime=Number(new URLSearchParams(location.search).get('t'));if(requestedTime>0&&primary)primary.setTime(requestedTime);
 const top=document.querySelector('.to-top');if(top){let show=false,ticking=false;addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const next=scrollY>350;if(next!==show){show=next;top.classList.toggle('show',show)}})},{passive:true});top.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));}
 })();

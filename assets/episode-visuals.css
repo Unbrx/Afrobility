@@ -33,3 +33,11 @@
 .related-desc{font-size:14px;font-weight:300;color:#d2c7dd;overflow-wrap:anywhere}
 @media(max-width:770px){.chapter-list{grid-template-columns:1fr;padding:0 14px 8px}.episode-chapters summary{padding:14px}.chapter-count{font-size:12px}.chapter-link{gap:9px}.related-grid{grid-template-columns:1fr;gap:9px}.related-link{padding:14px 16px}.episode-related h2{font-size:23px}}
 @media(max-width:770px){.episode-heading .meta{margin-bottom:12px}.episode-visuals{margin-bottom:14px;gap:6px}.episode-visual{height:40px;padding:5px 8px;gap:7px}.episode-visual img{max-width:125px;max-height:28px}.episode-visual--sector img{width:25px;height:25px}.episode-visual--sector{font-size:13px}}
+
+/* Separate timestamp citation control; does not intercept the chapter playback link. */
+.chapter-list li{display:flex;align-items:baseline;gap:6px}
+.chapter-list .chapter-link{flex:1;min-width:0}
+.chapter-cite{flex:none;border:1px solid #473456;border-radius:5px;padding:3px 7px;color:#c7a4eb;font:inherit;font-size:12px;line-height:1.4;background:transparent;cursor:pointer}
+.chapter-cite:hover{border-color:#b47bf2;color:#f1d9ff;background:#21172a}
+.chapter-cite:focus-visible{outline:2px solid #b87df4;outline-offset:2px}
+@media(max-width:770px){.chapter-cite{padding:3px 6px;font-size:11px}.chapter-list li{gap:5px}}
