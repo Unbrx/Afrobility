@@ -79,3 +79,9 @@
 .hero .hosts{font-weight:400;font-size:18px;letter-spacing:0;line-height:1.45;color:#e3d8ef;margin-bottom:25px}
 @media(max-width:850px){.hero .hosts{font-size:17px;margin-bottom:21px}}
 @media(max-width:570px){.hero .hosts{font-size:16px;margin-bottom:18px}}
+
+/* Tiny primary mark within existing clickable title. Only real artwork on black. */
+.archive h3 .archive-brand{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:0 12px 2px 0;height:30px;max-width:110px;padding:0;border:none;border-radius:0;background:transparent;white-space:nowrap}
+.archive .archive-brand img{display:block;width:auto;height:auto;max-height:27px;max-width:110px;object-fit:contain}
+.archive .archive-brand.episode-visual--sector img{width:27px;height:27px}
+@media(max-width:570px){.archive h3 .archive-brand{height:27px;max-width:94px;margin-right:8px}.archive .archive-brand img{max-height:24px;max-width:94px}.archive .archive-brand.episode-visual--sector img{height:24px;width:24px}}

@@ -89,3 +89,9 @@
  .episode-heading .episode-visuals:has(>.episode-visual:nth-child(2))>.episode-visual{height:36px}
  .episode-heading .episode-visuals:has(>.episode-visual:nth-child(2))>.episode-visual img{height:26px;max-height:26px}
 }
+
+/* Let authentic subject marks sit directly on the black episode background. */
+.episode-heading .episode-visuals>.episode-visual{background:transparent!important;border:0!important;border-radius:0;padding:0;box-shadow:none}
+.episode-heading .episode-visuals:has(>.episode-visual:nth-child(2))>.episode-visual{padding:0}
+.episode-heading .episode-visuals>.episode-visual--sector{gap:7px}
+@media(max-width:770px){.episode-heading .episode-visuals>.episode-visual,.episode-heading .episode-visuals:has(>.episode-visual:nth-child(2))>.episode-visual{padding:0}.episode-heading .episode-visuals>.episode-visual--sector{gap:0}}
