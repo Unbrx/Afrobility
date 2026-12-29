@@ -56,3 +56,26 @@
 @media(max-width:570px){.hero .subscribe-pair,.episode-left .subscribe-pair{justify-content:center;gap:9px}.subscribe-action{padding:10px 14px;min-height:43px;font-size:14px}}
 
 .newsletter iframe[hidden]{display:none!important}
+
+/* Podcast app picker: authentic locally hosted platform marks, no placeholder glyphs. */
+.subscribe-modal{background:#100d14;border-color:#39284d;padding:24px}
+.subscribe-modal h3{font-size:20px;letter-spacing:-.015em;margin:6px 25px 20px}
+.platforms{gap:10px;margin-bottom:16px}
+.platforms a{justify-content:flex-start;gap:12px;min-height:57px;padding:10px 13px;background:#1b1622;border:1px solid #3b2b4e;border-radius:8px;font-size:14px;font-weight:700;text-align:left}
+.platforms a:hover{background:#281b37;border-color:#9b6fd1}
+.platforms .platform-icon{display:block;width:32px;height:32px;flex:0 0 32px;border-radius:6px;background-color:transparent;background-repeat:no-repeat;background-position:center;background-size:contain;font-size:0;color:transparent}
+.platforms a[href*="podcasts.apple.com"] .platform-icon{background-image:url('platform-logos/apple-podcasts.svg')}
+.platforms a[href*="open.spotify.com"] .platform-icon{background-image:url('platform-logos/spotify.svg')}
+.platforms a[href*="overcast.fm"] .platform-icon{background-image:url('platform-logos/overcast.svg')}
+.platforms a[href*="pca.st"] .platform-icon{background-image:url('platform-logos/pocket-casts.svg')}
+.platforms a[href*="podcastaddict.com"] .platform-icon{background-image:url('platform-logos/podcast-addict.svg')}
+.platforms a[href*="castbox.fm"] .platform-icon{background-image:url('platform-logos/castbox.svg')}
+.platforms a[href*="music.amazon.com"] .platform-icon{background-image:url('platform-logos/amazon-music.png')}
+.platforms a[href*="/podcast/rss"] .platform-icon{background-image:url('platform-logos/rss.svg')}
+.newsletter{border-color:#39284d;padding-top:13px}.newsletter h4{display:none}.newsletter .direct{color:#cba6f5;font-weight:700;font-size:13px}
+@media(max-width:570px){.subscribe-modal{padding:20px 14px}.subscribe-modal h3{font-size:18px;margin:6px 18px 15px}.platforms{gap:8px}.platforms a{padding:8px 9px;gap:8px;font-size:13px;min-height:51px}.platforms .platform-icon{width:28px;height:28px;flex-basis:28px}}
+
+/* Untracked, understated host names rather than heavy spaced display lettering. */
+.hero .hosts{font-weight:400;font-size:18px;letter-spacing:0;line-height:1.45;color:#e3d8ef;margin-bottom:25px}
+@media(max-width:850px){.hero .hosts{font-size:17px;margin-bottom:21px}}
+@media(max-width:570px){.hero .hosts{font-size:16px;margin-bottom:18px}}

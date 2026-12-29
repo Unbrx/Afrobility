@@ -41,3 +41,41 @@
 .chapter-cite:hover{border-color:#b47bf2;color:#f1d9ff;background:#21172a}
 .chapter-cite:focus-visible{outline:2px solid #b87df4;outline-offset:2px}
 @media(max-width:770px){.chapter-cite{padding:3px 6px;font-size:11px}.chapter-list li{gap:5px}}
+
+/* Subject artwork now shares the headline's first line rather than occupying its own row. */
+.episode-heading .episode-visuals{float:right;justify-content:flex-end;align-items:center;max-width:min(42%,300px);margin:0 0 10px 16px;gap:6px}
+.episode-heading .episode-visual{justify-content:center;max-width:100%;min-width:0;height:42px;box-sizing:border-box}
+.episode-heading .episode-visual img{max-width:min(100%,150px);max-height:30px}
+.episode-heading .episode-visual--sector{justify-content:flex-start;min-width:0}
+.episode-heading .episode-visual--sector span{min-width:0;font-size:13px;line-height:1.25}
+.episode-heading .episode-visuals:has(.episode-visual:nth-child(2)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.episode-heading .episode-visuals:has(.episode-visual:nth-child(2)) .episode-visual{justify-content:center;width:100%}
+.episode-heading h1{overflow-wrap:break-word}
+.episode-heading .episode-player,.episode-heading .player{clear:both}
+@media(max-width:770px){
+ .episode-heading .episode-visuals{max-width:min(40%,125px);margin:0 0 7px 10px;gap:4px}
+ .episode-heading .episode-visual{height:36px;min-width:0;padding:4px 6px;gap:4px;border-radius:6px}
+ .episode-heading .episode-visual img{max-width:min(100%,95px);max-height:26px}
+ .episode-heading .episode-visual--sector{position:relative;padding:4px 5px}
+ .episode-heading .episode-visual--sector img{width:24px;height:24px}
+ .episode-heading .episode-visual--sector span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ .episode-heading .episode-visuals:has(.episode-visual:nth-child(2)) .episode-visual{padding:3px 4px}
+}
+
+/* Podcast app picker: authentic locally hosted platform marks, no placeholder glyphs. */
+.subscribe-modal{background:#100d14;border-color:#39284d;padding:24px}
+.subscribe-modal h3{font-size:20px;letter-spacing:-.015em;margin:6px 25px 20px}
+.platforms{gap:10px;margin-bottom:16px}
+.platforms a{justify-content:flex-start;gap:12px;min-height:57px;padding:10px 13px;background:#1b1622;border:1px solid #3b2b4e;border-radius:8px;font-size:14px;font-weight:700;text-align:left}
+.platforms a:hover{background:#281b37;border-color:#9b6fd1}
+.platforms .platform-icon{display:block;width:32px;height:32px;flex:0 0 32px;border-radius:6px;background-color:transparent;background-repeat:no-repeat;background-position:center;background-size:contain;font-size:0;color:transparent}
+.platforms a[href*="podcasts.apple.com"] .platform-icon{background-image:url('platform-logos/apple-podcasts.svg')}
+.platforms a[href*="open.spotify.com"] .platform-icon{background-image:url('platform-logos/spotify.svg')}
+.platforms a[href*="overcast.fm"] .platform-icon{background-image:url('platform-logos/overcast.svg')}
+.platforms a[href*="pca.st"] .platform-icon{background-image:url('platform-logos/pocket-casts.svg')}
+.platforms a[href*="podcastaddict.com"] .platform-icon{background-image:url('platform-logos/podcast-addict.svg')}
+.platforms a[href*="castbox.fm"] .platform-icon{background-image:url('platform-logos/castbox.svg')}
+.platforms a[href*="music.amazon.com"] .platform-icon{background-image:url('platform-logos/amazon-music.png')}
+.platforms a[href*="/podcast/rss"] .platform-icon{background-image:url('platform-logos/rss.svg')}
+.newsletter{border-color:#39284d;padding-top:13px}.newsletter h4{display:none}.newsletter .direct{color:#cba6f5;font-weight:700;font-size:13px}
+@media(max-width:570px){.subscribe-modal{padding:20px 14px}.subscribe-modal h3{font-size:18px;margin:6px 18px 15px}.platforms{gap:8px}.platforms a{padding:8px 9px;gap:8px;font-size:13px;min-height:51px}.platforms .platform-icon{width:28px;height:28px;flex-basis:28px}}
