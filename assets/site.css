@@ -105,3 +105,6 @@
 .nav-items .global-search-link{display:inline-flex;align-items:center;gap:8px}.nav-items .global-search-link svg{width:18px;height:18px;display:block;flex-shrink:0}
 .hero-actions{justify-content:flex-start;gap:10px 12px}.hero-actions .social-row{justify-content:flex-start}.hero-actions .social-icons{gap:6px}
 @media(max-width:570px){.nav-items .global-search-link{display:flex;gap:9px}.hero-actions{justify-content:center;gap:8px 12px}.hero-actions .social-row{justify-content:center}.hero-actions .social-icons{gap:3px}}
+
+/* Fit every playback control within the narrowest phone content area. */
+@media(max-width:350px){.player{grid-template-columns:32px 42px 32px minmax(0,1fr) 32px 40px 32px;gap:8px 5px}}
