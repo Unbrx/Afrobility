@@ -100,3 +100,8 @@
 /* Align subscription controls and contact/social links on a single desktop row. */
 .hero-actions{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;width:100%}.hero-actions .subscribe-pair{flex:0 0 auto;margin:0}.hero-actions .social-row{margin:0;flex:0 0 auto;justify-content:flex-end}.hero-actions .social-icons{gap:8px;flex-wrap:nowrap}.hero-actions .social-icons a{display:grid;place-items:center;width:36px;height:44px}.hero-actions .social-icons svg{width:24px;height:24px}
 @media(max-width:570px){.hero-actions{justify-content:center;gap:10px}.hero-actions .social-row{justify-content:center}.hero-actions .social-icons{gap:3px}.hero-actions .social-icons a{width:44px;height:44px}}
+
+/* Global navigation search is a normal link; retain familiar icon and label. */
+.nav-items .global-search-link{display:inline-flex;align-items:center;gap:8px}.nav-items .global-search-link svg{width:18px;height:18px;display:block;flex-shrink:0}
+.hero-actions{justify-content:flex-start;gap:10px 12px}.hero-actions .social-row{justify-content:flex-start}.hero-actions .social-icons{gap:6px}
+@media(max-width:570px){.nav-items .global-search-link{display:flex;gap:9px}.hero-actions{justify-content:center;gap:8px 12px}.hero-actions .social-row{justify-content:center}.hero-actions .social-icons{gap:3px}}
