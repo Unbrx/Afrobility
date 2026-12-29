@@ -12,18 +12,65 @@ const base=new URL(document.body.dataset.root||'./',location.href);let indexProm
 const getIndex=()=>indexPromise||(indexPromise=fetch(new URL('search-index.json',base)).then(r=>{if(!r.ok)throw Error('Search index unavailable');return r.json()}).catch(e=>{indexPromise=null;throw e}));
 const normalize=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const compact=s=>normalize(s).replace(/ /g,'');
-const rank=(data,term)=>{const norm=normalize(term),key=compact(term),words=norm.split(' ').filter(Boolean);
+const synonyms=[
+ ['health','healthcare','health care','healthtech','health technology','digital health','medical','medicine','health services'],
+ ['insurance','insurtech','insuretech','insurance technology','microinsurance','insurance tech'],
+ ['pharmacy','pharmacies','pharma','pharmaceutical','medicines','drugs'],
+ ['finance','financial services','fintech','financial technology','fin tech'],
+ ['payments','payment','payment processing','payment gateway','payment platform','merchant payments','point of sale','pos','payment infrastructure','mobile money','digital payments','cashless payments'],
+ ['remittance','remittances','cross border payments','money transfer','money transfers','international transfers'],
+ ['loan','loans','credit','lending','consumer credit','consumer loans','bnpl','buy now pay later'],
+ ['banking','bank','banks','digital bank','digital banks','neobank','neobanks','online banking','mobile banking'],
+ ['wealthtech','wealth tech','investing','investment','investments','investment platform','savings','brokerage','stock trading','wealth management'],
+ ['crypto','cryptocurrency','cryptocurrencies','bitcoin','defi','digital assets','blockchain','decentralized finance'],
+ ['transport','transportation','mobility','mobility tech','ride hailing','ride sharing','rideshare','ridesharing','ridehail','motorbike taxi'],
+ ['logistics','delivery','last mile','shipping','distribution','supply chain'],
+ ['agriculture','agritech','agri tech','agtech','farm','farms','farming','farmers','agribusiness','smallholder','food systems'],
+ ['ecommerce','e commerce','online retail','online shopping','marketplace','marketplaces','classifieds','online marketplace'],
+ ['retail','retailers','merchant','merchants','informal retail','b2b retail','wholesale','smb','sme','small business','small businesses'],
+ ['telecom','telco','telecommunications','telecommunication','mobile network','mobile networks','mobile carrier','network operator','mobile operator'],
+ ['internet','internet access','broadband','connectivity','mobile data','digital connectivity'],
+ ['education','edtech','ed tech','education technology','school','schools','learning','educational technology','online learning'],
+ ['talent','hiring','recruitment','recruiting','staffing','software developers','engineering hiring'],
+ ['media','entertainment','streaming','television','pay tv','video on demand','film','cinema','nollywood'],
+ ['sports betting','betting','gambling','gaming'],
+ ['venture capital','vc','vcs','venture funding','startup funding','startup investment','fundraising','venture investing'],
+ ['startup','startups','entrepreneur','entrepreneurs','entrepreneurship','technology ecosystem','tech ecosystem'],
+ ['innovation hub','innovation hubs','incubator','incubators','accelerator','accelerators','coworking','co working'],
+ ['energy','electricity','solar','solar power','off grid','power access'],
+ ['mobile phone','mobile phones','smartphone','smartphones','handset','handsets','phone manufacturer'],
+ ['kenya','kenyan'],['nigeria','nigerian'],['ghana','ghanaian'],['egypt','egyptian'],['uganda','ugandan'],['south africa','south african'],['tanzania','tanzanian'],['ethiopia','ethiopian'],['senegal','senegalese'],['rwanda','rwandan'],['morocco','moroccan'],['bangladesh','bangladeshi'],['india','indian']
+
+].map(group=>group.map(normalize));
+const synonymMap=new Map();for(const group of synonyms)for(const term of group){const set=synonymMap.get(term)||new Set();for(const x of group)set.add(x);synonymMap.set(term,set)}
+const allSynonyms=[...synonymMap.keys()];
+const distance=(a,b,limit)=>{if(Math.abs(a.length-b.length)>limit)return limit+1;let prev=Array.from({length:b.length+1},(_,j)=>j),prev2=null;
+for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++){let v=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+Number(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,prev2[j-2]+1);row[j]=v}prev2=prev;prev=row}return prev[b.length]};
+const fuzzy=(a,b)=>{if(a.length<4||b.length<4||a.length>80||b.length>80||/^\d+$/.test(a)||/^\d+$/.test(b))return false;const limit=a.length>=8?2:1;return Math.abs(a.length-b.length)<=limit&&distance(a,b,limit)<=limit};
+const exactPhrase=(hay,needle)=>hay.includes(' '+needle+' ');
+const docCache=new WeakMap();
+function searchDoc(d){let v=docCache.get(d);if(v)return v;const title=normalize(d.title),primary=normalize(d.title.split(' - ')[0]).replace(/^\d+ /,''),aliases=(d.aliases||[]).map(normalize),names=[primary,...aliases],keys=names.filter(x=>x&&!/^\d+$/.test(x)).map(compact);
+v={title:' '+title+' ',primary,aliases,names,keys,body:' '+normalize(d.search||'')+' '};docCache.set(d,v);return v}
+const rank=(data,term)=>{const norm=normalize(term),key=compact(term),rawWords=norm.split(' ').filter(Boolean),meaningful=rawWords.filter(w=>!['the','a','an','of','and','for','in','to','about','on','with'].includes(w)),words=meaningful.length?meaningful:rawWords;
 if(!words.length)return data.map(d=>({...d,score:0}));
 const numberMatch=String(term).trim().match(/^(?:episode\s*#?\s*|#\s*)?(\d{1,2})$/i);
 if(numberMatch&&Number(numberMatch[1])<=80)return data.filter(d=>d.number===Number(numberMatch[1])).map(d=>({...d,score:120}));
-return data.map(d=>{const title=normalize(d.title),primary=normalize(d.title.split(' - ')[0]),aliases=d.aliases||[],body=String(d.search||'').toLowerCase();let score=0;
-if(aliases.some(a=>compact(a)===key))score=110;
-else if(primary===norm||primary.replace(/^\d+ /,'')===norm)score=105;
-else if(title.includes(norm))score=90;
-else if(aliases.some(a=>normalize(a).includes(norm)))score=75;
-else if(words.every(w=>title.includes(w)))score=65;
-else if(words.every(w=>body.includes(w)||title.includes(w)))score=30;
-return {...d,score}}).filter(d=>d.score>0).sort((a,b)=>b.score-a.score||b.number-a.number)};
+// One-hop, curated expansions avoid uncontrolled semantic drift. Prefer longer phrases.
+const terms=[];for(let i=0;i<words.length;){let phrase=null;for(let len=Math.min(4,words.length-i);len>1;len--){const test=words.slice(i,i+len).join(' ');if(synonymMap.has(test)){phrase=test;break}}terms.push(phrase||words[i]);i+=phrase?phrase.split(' ').length:1}
+const expansions=terms.map(w=>{const exact=synonymMap.get(w);if(exact)return [w,...exact];if(w.length>=5){const similar=allSynonyms.filter(x=>!x.includes(' ')&&fuzzy(w,x));if(similar.length&&similar.every(x=>synonymMap.get(similar[0]).has(x)))return [w,...synonymMap.get(similar[0])]}return [w]});
+const directName=data.some(d=>searchDoc(d).keys.includes(key));const results=data.map(d=>{const x=searchDoc(d);let score=0;
+if(x.keys.some(a=>a===key))score=110;
+else if(x.primary===norm)score=105;
+else if(exactPhrase(x.title,norm))score=95;
+else if(x.aliases.some(a=>exactPhrase(' '+a+' ',norm)))score=87;
+else if(words.every(w=>exactPhrase(x.title,w)))score=82;
+else if(!directName&&words.length<=3&&x.keys.some(a=>fuzzy(key,a)))score=80;
+else if(words.every(w=>x.title.includes(w)))score=76;
+else if(expansions.every(group=>group.some(w=>exactPhrase(x.title,w)||x.aliases.some(a=>a===w))))score=70;
+else if(words.every(w=>exactPhrase(x.body,w)||exactPhrase(x.title,w)))score=60;
+else if(expansions.every(group=>group.some(w=>exactPhrase(x.body,w)||exactPhrase(x.title,w))))score=expansions.some(group=>group.some(w=>exactPhrase(x.title,w)))?53:40;
+else if(words.every(w=>x.body.includes(w)||x.title.includes(w)))score=30;
+return {...d,score}}).filter(d=>d.score>0).sort((a,b)=>b.score-a.score||b.number-a.number);const strong=results.some(d=>d.score>=70);return strong?results.filter(d=>d.score>=53):results};
 const archive=document.querySelector('.archive-tools'), cards=$$(document,'.episode[data-number]');
 const archiveInput=document.querySelector('#archive-search'),sector=document.querySelector('#archive-sector'),year=document.querySelector('#archive-year'),count=document.querySelector('.archive-count'),reset=document.querySelector('.archive-reset'),status=document.querySelector('.archive-status'),empty=document.querySelector('.no-results');
 const cardById=new Map(cards.map(c=>[Number(c.dataset.number),c])), localData=cards.map(c=>({number:Number(c.dataset.number),title:$(c,'h3').textContent,search:$(c,'.excerpt').textContent.toLowerCase()}));
