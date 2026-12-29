@@ -108,3 +108,26 @@
 /* Quiet companion reading links under the audio player, no extra request. */
 .episode-reading{margin-top:20px;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;font-size:13px;line-height:1.4;color:#ccbae5}.episode-transcript-link{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 12px;border:1px solid #473657;border-radius:7px;background:#130f19;color:#e6d6fa;font-weight:700}.episode-transcript-link svg{height:16px;width:16px;flex:none;color:#bc8df5}.episode-transcript-link:hover{border-color:#b98bf1;background:#21152d;color:white}.reading-access{color:#baadc9;font-size:12px;font-weight:400}.episode-reading-related{width:100%;padding:4px 0 0}.episode-reading-related ul{margin:4px 0 0;list-style:none;display:flex;flex-wrap:wrap;gap:5px 15px;padding:0}.episode-reading-related a{font-weight:700;color:#d8c1fa;text-decoration:underline;text-underline-offset:3px}.episode-reading-related a:hover{color:#fff}
 @media(max-width:570px){.episode-reading{margin-top:17px;gap:7px}.episode-transcript-link{min-height:44px;padding:9px 11px}.episode-reading-related ul{display:block}.episode-reading-related li{margin:5px 0}.episode-reading-related a{display:inline-block;padding:3px 0}}
+
+/* Compact episode header: desktop artwork follows the content height, not vice versa. */
+@media(min-width:761px){
+  .episode-top{align-items:end;padding-bottom:20px}
+  .episode-top .episode-left{contain:size;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:9px;min-height:200px}
+  .episode-top .episode-cover-link{flex:1 1 0;min-height:0}
+  .episode-top .episode-cover-link .cover{height:100%;width:auto;max-width:100%;max-height:325px;margin:0 auto;object-fit:contain}
+  .episode-top .episode-left .subscribe-pair{flex:0 0 auto}
+  .episode-top .episode-heading{min-width:0}
+}
+@media(max-width:760px){
+  .episode-top{gap:15px;padding:6px 0 20px}
+  .episode-top .episode-left{gap:8px}
+  .episode-top .episode-cover-link .cover{width:min(180px,54%);margin:0 auto}
+  .episode-top .episode-heading{width:100%;min-width:0}
+  .episode-top .episode-heading h1{margin-bottom:16px}
+  .episode-top .episode-heading .episode-player{margin-top:16px}
+  .episode-top .episode-heading .player{margin-top:0}
+  .episode-top .episode-reading{margin-top:14px}
+}
+@media(max-width:570px){
+  .episode-top .episode-cover-link .cover{width:min(165px,54%)}
+}
