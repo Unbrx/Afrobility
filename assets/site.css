@@ -15,3 +15,20 @@
   .hero,.wrap,.episode-page{width:94%;max-width:1400px}
   .archive{width:94%;max-width:1360px}
 }
+
+/* Archive tools: progressive enhancement; all episode links remain in static HTML. */
+.archive-tools{padding:20px 22px 18px;border:1px solid #352449;border-radius:10px;background:#100d14;margin-bottom:15px}
+.archive-tools[hidden],.archive-tools [hidden]{display:none!important}
+.archive-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.archive-title h2{font-size:24px;letter-spacing:-.025em}
+.archive-count{color:#cdb6e7;font-size:14px;white-space:nowrap;font-weight:700}
+.archive-filters{display:grid;grid-template-columns:minmax(160px,2fr) minmax(155px,1fr) minmax(100px,.65fr) auto;gap:12px;align-items:end}
+.archive-field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#e2d8ed;font-weight:700;min-width:0}
+.archive-field input,.archive-field select{width:100%;min-width:0;background:#1a161f;color:#fff;border:1px solid #64438d;border-radius:5px;padding:10px 12px;height:46px;font:400 15px Muli,Arial,sans-serif;outline-offset:3px}
+.archive-field input::placeholder{color:#a8a2b0}.archive-field select:focus-visible{outline:2px solid var(--accent)}
+.archive-reset{border:1px solid #64438d;border-radius:5px;color:#d8b3ff;font-size:14px;font-weight:700;min-height:46px;padding:9px 13px;white-space:nowrap}
+.archive-reset:hover{background:#2c2040}.archive-status{font-size:13px;color:#cdb6e7;margin-top:9px}
+@media(max-width:850px){.archive-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.archive-query{grid-column:1/-1}.archive-reset{grid-column:1/-1;justify-self:start}.archive-title h2{font-size:22px}}
+@media(max-width:570px){.archive-tools{padding:16px 13px 14px}.archive-title h2{font-size:20px}.archive-count{font-size:12px}.archive-filters{gap:10px}.archive-field input,.archive-field select{font-size:16px;padding:9px 8px;height:46px}}
+
+.archive{display:flex;flex-direction:column}.archive-tools,.archive>.no-results{order:-1}

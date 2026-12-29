@@ -3,26 +3,26 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url(Muli-400-italic.ttf) format('truetype');
+  src: url(Muli-400-italic.woff2) format('woff2'), url(Muli-400-italic.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Muli';
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url(Muli-300-normal.ttf) format('truetype');
+  src: url(Muli-300-normal.woff2) format('woff2'), url(Muli-300-normal.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Muli';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(Muli-400-normal.ttf) format('truetype');
+  src: url(Muli-400-normal.woff2) format('woff2'), url(Muli-400-normal.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Muli';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(Muli-700-normal.ttf) format('truetype');
+  src: url(Muli-700-normal.woff2) format('woff2'), url(Muli-700-normal.ttf) format('truetype');
 }
