@@ -85,3 +85,8 @@
 .archive .archive-brand img{display:block;width:auto;height:auto;max-height:27px;max-width:110px;object-fit:contain}
 .archive .archive-brand.episode-visual--sector img{width:27px;height:27px}
 @media(max-width:570px){.archive h3 .archive-brand{height:27px;max-width:94px;margin-right:8px}.archive .archive-brand img{max-height:24px;max-width:94px}.archive .archive-brand.episode-visual--sector img{height:24px;width:24px}}
+
+/* Consistent, concise navigation on every archive and episode page. */
+.nav-items{gap:28px}.nav-items .search-toggle{display:inline-flex;align-items:center;gap:8px}.nav-items .search-toggle svg{width:18px;height:18px;flex-shrink:0}.nav-items .nav-subscriptions{border-left:1px solid #352b40;padding-left:28px}.nav-items a,.nav-items button{min-height:44px;display:inline-flex;align-items:center}.nav-items .active:after{bottom:5px}
+@media(max-width:850px){.nav-items{gap:21px}.nav-items .nav-subscriptions{padding-left:21px}}
+@media(max-width:570px){.nav-items{left:auto;right:16px;top:56px;width:min(310px,calc(100% - 32px));gap:2px;padding:9px;background:#111015;border:1px solid #382747;border-radius:11px;box-shadow:0 14px 32px #000a}.nav-items li{width:100%}.nav-items a,.nav-items button{width:100%;padding:10px 13px;min-height:44px;border-radius:6px;font-size:15px;line-height:1.35}.nav-items .search-toggle{display:flex;align-items:center;gap:9px}.nav-items .search-toggle svg{width:18px;height:18px}.nav-items .nav-subscriptions{border-left:0;border-top:1px solid #382747;margin-top:5px;padding:6px 0 0}.nav-items a:hover,.nav-items button:hover,.nav-items a:focus-visible,.nav-items button:focus-visible{background:#1c1426}.nav-items .active:after{display:none}}
