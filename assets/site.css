@@ -32,3 +32,11 @@
 @media(max-width:570px){.archive-tools{padding:16px 13px 14px}.archive-title h2{font-size:20px}.archive-count{font-size:12px}.archive-filters{gap:10px}.archive-field input,.archive-field select{font-size:16px;padding:9px 8px;height:46px}}
 
 .archive{display:flex;flex-direction:column}.archive-tools,.archive>.no-results{order:-1}
+
+/* Keep each full player, while making the archive less vertically sparse. */
+.archive .episode{padding-top:20px;padding-bottom:30px;margin-bottom:17px}
+.archive .episode .meta{margin-bottom:22px}
+.archive .episode .excerpt{margin-bottom:20px}
+.archive .episode .episode-player{margin-top:24px}
+@media(max-width:850px){.archive .episode{padding-top:17px;padding-bottom:24px;margin-bottom:14px}.archive .episode .meta{margin-bottom:19px}.archive .episode .episode-player{margin-top:18px}}
+@media(max-width:570px){.archive .episode{padding-top:16px;padding-bottom:20px;margin-bottom:12px}.archive .episode .meta{margin-bottom:13px}.archive .episode .excerpt{margin-bottom:12px}.archive .episode .episode-player{margin-top:14px}}
