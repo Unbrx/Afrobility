@@ -71,7 +71,7 @@ else if(words.every(w=>exactPhrase(x.body,w)||exactPhrase(x.title,w)))score=60;
 else if(expansions.every(group=>group.some(w=>exactPhrase(x.body,w)||exactPhrase(x.title,w))))score=expansions.some(group=>group.some(w=>exactPhrase(x.title,w)))?53:40;
 else if(words.every(w=>x.body.includes(w)||x.title.includes(w)))score=30;
 return {...d,score}}).filter(d=>d.score>0).sort((a,b)=>b.score-a.score||b.number-a.number);const strong=results.some(d=>d.score>=70);return strong?results.filter(d=>d.score>=53):results};
-if(document.getElementById('global-search-form'))window.afrobilityRank=rank;
+if(document.getElementById('global-search-form')||document.getElementById('writing-controls'))window.afrobilityRank=rank;
 const archive=document.querySelector('.archive-tools'), cards=$$(document,'.episode[data-number]');
 const archiveInput=document.querySelector('#archive-search'),sector=document.querySelector('#archive-sector'),year=document.querySelector('#archive-year'),count=document.querySelector('.archive-count'),reset=document.querySelector('.archive-reset'),archiveCopy=document.querySelector('.archive-copy'),status=document.querySelector('.archive-status'),empty=document.querySelector('.no-results');
 const cardById=new Map(cards.map(c=>[Number(c.dataset.number),c])), localData=cards.map(c=>({number:Number(c.dataset.number),title:$(c,'h3').textContent,search:$(c,'.excerpt').textContent.toLowerCase()}));
