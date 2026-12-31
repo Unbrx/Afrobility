@@ -145,7 +145,7 @@ body .archive-title h2,body .episode-related h2{font-size:var(--type-section);li
 .archive-field input,.archive-field select{font-family:var(--type-family);font-size:1rem;font-weight:var(--type-regular)}
 .subscribe-action{font-family:var(--type-family);font-weight:var(--type-semibold);font-size:var(--type-small)}
 .episode-left .subscribe-action{font-size:var(--type-label)}
-.notes{font-size:var(--type-body);font-weight:var(--type-regular);line-height:1.68;max-width:74ch;margin-inline:auto}
+.notes{font-size:var(--type-body);font-weight:var(--type-regular);line-height:1.68;max-width:74ch;margin-inline:0 auto}
 .notes .timecode,.chapter-time{font-variant-numeric:tabular-nums}
 body .episode-chapters summary{font-size:1.0625rem;font-weight:var(--type-semibold);line-height:1.4}
 body .chapter-link{font-size:.9375rem;line-height:1.5}
