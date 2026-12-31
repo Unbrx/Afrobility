@@ -177,3 +177,15 @@ body .writing-episode-links,body .writing-status,body .global-status,body .globa
   body.topic-page .topic-guide h3{font-size:1.25rem}
 }
 @media(max-width:350px){.subscribe-pair .subscribe-action{font-size:.75rem}}
+
+/* Homepage hero spacing — @Align, 2026-12-31. Keep the established typography and horizontal layout. */
+.hero h1{margin-bottom:12px}
+.hero .hosts{margin-bottom:18px}
+.hero .description{margin-bottom:8px}
+.hero .archive-era{margin-bottom:20px}
+@media(max-width:570px){
+  .hero h1{margin-bottom:10px}
+  .hero .hosts{margin-bottom:14px}
+  .hero .description{margin-bottom:6px}
+  .hero .archive-era{margin-bottom:16px}
+}
