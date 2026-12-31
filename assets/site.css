@@ -108,3 +108,72 @@
 
 /* Fit every playback control within the narrowest phone content area. */
 @media(max-width:350px){.player{grid-template-columns:32px 42px 32px minmax(0,1fr) 32px 40px 32px;gap:8px 5px}}
+
+/* Afrobility typography system — independent @Align, 2026-12-31.
+   Responsive scale and regular-weight long-form reading. Layout, palette,
+   interaction, semantic markup, existing logos and media are unchanged. */
+:root{
+  --type-family:Muli,Arial,sans-serif;
+  --type-regular:400;
+  --type-medium:400;
+  --type-semibold:700;
+  --type-bold:700;
+  --type-body:clamp(1rem,1rem + .08vw,1.0625rem);
+  --type-display:clamp(2rem,3.5vw,3.25rem);
+  --type-hero:clamp(1.75rem,2.8vw,2.375rem);
+  --type-section:clamp(1.375rem,2.1vw,1.875rem);
+  --type-episode:clamp(1.25rem,1.7vw,1.5rem);
+  --type-card:1.1875rem;
+  --type-small:.875rem;
+  --type-label:.8125rem;
+  font-family:var(--type-family);
+}
+body{font-family:var(--type-family);font-size:var(--type-body);font-weight:var(--type-regular);line-height:1.6}
+button,input,select,textarea{font-family:inherit}
+h1,h2,h3,h4{font-weight:var(--type-bold);line-height:1.22;letter-spacing:-.018em}
+strong,b{font-weight:var(--type-bold)}
+.nav-items,body.topic-page .topic-nav nav a{font-size:.9375rem;font-weight:var(--type-semibold);line-height:1.4}
+.hero h1,.episode-heading h1{font-size:var(--type-hero);line-height:1.18;letter-spacing:-.022em;font-weight:var(--type-bold);overflow-wrap:break-word}
+.hero .hosts{font-size:1.0625rem;line-height:1.45;font-weight:var(--type-regular);letter-spacing:normal}
+.hero .description{font-size:clamp(1.0625rem,1.35vw,1.1875rem);font-weight:var(--type-regular);line-height:1.55}
+.archive-era{font-size:var(--type-small);font-weight:var(--type-regular);line-height:1.5}
+.episode h3{font-size:var(--type-episode);font-weight:var(--type-semibold);line-height:1.3;letter-spacing:-.01em;overflow-wrap:break-word}
+.excerpt{font-size:1rem;font-weight:var(--type-regular);line-height:1.58}
+.meta,.episode-heading .meta{font-size:var(--type-small);font-weight:var(--type-medium);line-height:1.4;font-variant-numeric:tabular-nums}
+body .archive-title h2,body .episode-related h2{font-size:var(--type-section);line-height:1.25;letter-spacing:-.018em}
+.archive-field,.archive-count,.archive-status,.archive-actions,.archive-copy{font-size:var(--type-label)}
+.archive-field input,.archive-field select{font-family:var(--type-family);font-size:1rem;font-weight:var(--type-regular)}
+.subscribe-action{font-family:var(--type-family);font-weight:var(--type-semibold);font-size:var(--type-small)}
+.episode-left .subscribe-action{font-size:var(--type-label)}
+.notes{font-size:var(--type-body);font-weight:var(--type-regular);line-height:1.68;max-width:74ch;margin-inline:auto}
+.notes .timecode,.chapter-time{font-variant-numeric:tabular-nums}
+body .episode-chapters summary{font-size:1.0625rem;font-weight:var(--type-semibold);line-height:1.4}
+body .chapter-link{font-size:.9375rem;line-height:1.5}
+body .chapter-count,body .chapter-cite,body .reading-access{font-size:var(--type-label)}
+body .chapter-time{font-size:var(--type-small);font-weight:var(--type-semibold)}
+body .related-title{font-size:1.0625rem;font-weight:var(--type-semibold);line-height:1.4}
+body .related-desc{font-size:.9375rem;font-weight:var(--type-regular);line-height:1.5}
+.player .time,.player .duration{font-variant-numeric:tabular-nums;font-size:.75rem;font-weight:700}
+body .writing-intro h1,body .global-shell h1,body.topic-page .topic-intro h1{font-size:var(--type-display);line-height:1.12;letter-spacing:-.028em;font-weight:var(--type-bold)}
+body .writing-intro p,body.topic-page .topic-lede,body .global-lede{font-size:var(--type-body);font-weight:var(--type-regular);line-height:1.6}
+body .writing-section>h2,body.topic-page .topic-section-heading h2,body .global-group-head h2{font-size:var(--type-section);line-height:1.25;letter-spacing:-.018em;font-weight:var(--type-bold)}
+body .writing-card h3,body .global-result-title,body.topic-page .topic-episode h3,body.topic-page .topic-chapter h3{font-size:var(--type-card);font-weight:var(--type-semibold);letter-spacing:-.008em;line-height:1.35}
+body.topic-page .topic-guide h3{font-size:1.375rem;font-weight:var(--type-semibold);line-height:1.28;letter-spacing:-.012em}
+body .writing-card p,body .global-description,body.topic-page .topic-guide p:not(.topic-guide-count){font-size:1rem;font-weight:var(--type-regular);line-height:1.55}
+body .writing-card-meta,body .global-meta,body.topic-page .topic-episode-meta,body.topic-page .topic-guide-count{font-size:var(--type-label);font-weight:var(--type-medium);line-height:1.4;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+body .writing-controls label,body .global-field,body.topic-page .topic-breadcrumb,body.topic-page .topic-context{font-size:var(--type-small)}
+body .writing-controls input,body .writing-controls select,body .global-field input,body .global-field select,body .search-input{font-family:var(--type-family);font-size:1rem}
+body .global-tag,body.topic-page .topic-chips span{font-size:.75rem}
+body .writing-episode-links,body .writing-status,body .global-status,body .global-count{font-size:var(--type-label)}
+@media(max-width:850px){.nav-items{font-size:.875rem}.hero h1,.episode-heading h1{font-size:clamp(1.75rem,3.8vw,2.125rem)}}
+@media(max-width:570px){
+  .hero h1,.episode-heading h1{font-size:1.75rem;line-height:1.22}
+  .hero .hosts{font-size:1rem}
+  .hero .description{font-size:1rem}
+  .archive-era,.meta,.episode-heading .meta{font-size:var(--type-label)}
+  .notes{font-size:1rem;line-height:1.65}
+  .episode h3{font-size:1.25rem;line-height:1.33}
+  body .writing-card h3,body .global-result-title,body.topic-page .topic-episode h3,body.topic-page .topic-chapter h3{font-size:1.125rem}
+  body.topic-page .topic-guide h3{font-size:1.25rem}
+}
+@media(max-width:350px){.subscribe-pair .subscribe-action{font-size:.75rem}}
