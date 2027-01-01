@@ -49,3 +49,20 @@
 @media(max-width:880px){.topic-page .topic-grid--index{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.topic-page .topic-nav,.topic-page .topic-shell,.topic-page .topic-footer{padding-left:18px;padding-right:18px}.topic-page .topic-nav{min-height:73px;gap:10px}.topic-page .topic-brand{font-size:16px;gap:7px}.topic-page .topic-brand img{width:37px;height:37px}.topic-page .topic-nav nav{gap:13px}.topic-page .topic-nav nav a{font-size:14px}.topic-page .topic-shell{padding-top:17px;padding-bottom:35px}.topic-page .topic-breadcrumb{margin-bottom:17px}.topic-page .topic-intro{padding:24px 20px;margin-bottom:32px;border-radius:12px}.topic-page .topic-stat{margin-top:18px;gap:7px;font-size:12px}.topic-page .topic-intro h1{font-size:37px}.topic-page .topic-section{margin-bottom:32px}.topic-page .topic-grid,.topic-page .topic-grid--index,.topic-page .topic-grid--chapters{grid-template-columns:1fr;gap:12px}.topic-page .topic-guide,.topic-page .topic-episode,.topic-page .topic-chapter{padding:18px}.topic-page .topic-guide h3{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.topic-page{scroll-behavior:auto}}
+
+/* Shared navigation disclosure on narrow Topics pages; keep links usable without JS. */
+@media(min-width:571px){
+  .topic-page .topic-nav nav.nav-items{font-size:inherit;font-weight:inherit;line-height:inherit;justify-content:normal}
+  .topic-page .topic-nav nav.nav-items a{display:block;min-height:0;position:static;white-space:normal}
+}
+@media(max-width:570px){
+  .topic-page .topic-nav .mobile-toggle{display:none}
+  .topic-page .topic-nav nav.nav-items{display:flex;position:static;width:auto;max-width:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:13px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .topic-page .topic-nav nav.nav-items a{display:block;width:auto;min-height:0;padding:10px 0;font-size:15px;line-height:1.4;white-space:normal;border-radius:0}
+  html.topic-nav-ready .topic-page .topic-nav{position:relative;z-index:10;min-height:62px}
+  html.topic-nav-ready .topic-page .topic-nav .mobile-toggle{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px}
+  html.topic-nav-ready .topic-page .topic-nav nav.nav-items{display:none;position:absolute;right:16px;left:auto;top:56px;width:min(310px,calc(100% - 32px));flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:2px;padding:9px;background:#141211;border:1px solid #44362a;border-radius:11px;box-shadow:0 14px 32px #000a}
+  html.topic-nav-ready .topic-page .topic-nav nav.nav-items.open{display:flex}
+  html.topic-nav-ready .topic-page .topic-nav nav.nav-items a{display:flex;align-items:center;width:100%;min-height:44px;padding:10px 13px;font-size:15px;line-height:1.35;text-align:left;border-radius:6px}
+  html.topic-nav-ready .topic-page .topic-nav nav.nav-items a[aria-current="page"]{text-decoration:none}
+}
